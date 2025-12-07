@@ -1,0 +1,72 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime files
+pids/
+*.pid
+*.seed
+*.pid.lock
+node-repl_history
+.node_repl_history
+
+# Build output
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+*.tgz
+
+# Environment variables
+.env
+.env.*.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Optional npm cache
+.npm
+.eslintcache
+
+# Optional tooling/cache
+.parcel-cache/
+.cache/
+.vite/
+.next/
+.vercel/
+.serverless/
+.svelte-kit/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Yarn v2/v3
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Test artifacts
+.vitest/
+cypress/videos/
+cypress/screenshots/
+
+# Misc
+jspm_packages/
+coverage/
