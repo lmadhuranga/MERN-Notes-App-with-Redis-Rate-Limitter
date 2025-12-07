@@ -40,7 +40,7 @@ export const deleteNote = async (req, res) => {
   try {
     const noteId = req.params.id;
     const deltedNote = await Note.findByIdAndDelete(noteId);
-    if (!deletedNote) {
+    if (!deltedNote) {
       return res.status(404).json({ message: "Note not found" });
     }
     return res.json({ message: "Note deleted successfully !" });
