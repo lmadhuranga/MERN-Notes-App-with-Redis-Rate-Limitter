@@ -5,6 +5,8 @@ const router = express.Router();
 
 router.get('/', getAllNotes);
 
+router.get('/:id',getNoteById)
+
 router.post('/', createNote);
 
 router.delete('/:id', deleteNote);
