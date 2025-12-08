@@ -62,5 +62,5 @@ export const updateNote = async (req, res) => {
   } catch (error) {
 
   }
-  res.status(200).send(`Note with ID ${noteId} updated successfully!`);
+  res.status(200).send(`Note with ID ${updatedNote._id} updated successfully!`);
 }
