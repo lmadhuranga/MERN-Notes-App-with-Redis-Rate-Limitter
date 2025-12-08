@@ -3,6 +3,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router"
 import api from "../libs/axios";
+import Navbar from "../components/Navbar";
 
 export const CreatePage = () => {
   const [title, setTitle] = useState("");
@@ -25,14 +26,14 @@ export const CreatePage = () => {
       if (response.status !== 201) {
         throw new Error("Failed to create note");
       }
-      
+
       toast.success("Note created successfully");
       setTitle("");
       setContent("");
       navigate("/");
     } catch (error) {
       console.error("Error creating note:", error);
-      if(error?.response?.status === 429) {
+      if (error?.response?.status === 429) {
         toast.error("Too many requests, please try again later.");
       } else {
         toast.error("Error creating note");
@@ -43,6 +44,7 @@ export const CreatePage = () => {
 
   return (
     <div className="min-h-screen bg-base-200">
+      <Navbar />
       <div className="max-w-2xl mx-auto">
         <Link to="/" className="btn btn-ghost mt-4">
           <ArrowLeftIcon className="size-5" />
