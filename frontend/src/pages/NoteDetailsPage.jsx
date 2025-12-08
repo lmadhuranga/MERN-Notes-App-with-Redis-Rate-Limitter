@@ -36,6 +36,29 @@ export const NoteDetailsPage = () => {
     fetchNote(id);
   }, [id]);
 
+  const handleSave = async () => {
+    try {
+      setSaving(true);
+      const response = await api.put(`/notes/${id}`, {
+        title: note.title,
+        content: note.content,
+      });
+      if (response.status !== 200) {
+        throw new Error("Failed to save note");
+      }
+      toast.success("Note saved successfully");
+    } catch (error) {
+      console.error("Error saving note:", error);
+      if (error?.response?.status === 429) {
+        toast.error("Too many requests, please try again later.");
+      } else {
+        toast.error("Error saving note");
+      }
+    } finally {
+      setSaving(false);
+    }
+  }
+
   // Delete handler
   const handleDelete = async () => {
     if (!window.confirm("Are you sure you want to delete this note?")) return;
@@ -82,11 +105,36 @@ export const NoteDetailsPage = () => {
           </div>
 
           {/* Note Content */}
-          <div className="bg-base-100 rounded-lg shadow p-6 space-y-4">
-            <h1 className="text-3xl font-bold">{note?.title}</h1>
-            <p className="text-base-content/70 whitespace-pre-wrap">
-              {note?.content}
-            </p>
+          <div className="cardbg-base-100 ">
+            <div className="card-body space-">
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Title</span>
+                </label>
+                <input
+                  type="text"
+                  className="input input-bordered w-full mb-4"
+                  value={note?.title || ""}
+                  onChange={(e) => setNote({ ...note, title: e.target.value })}
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Content</span>
+                </label>
+                <textarea
+                  className="textarea input-bordered w-full h-32"
+                  value={note?.content || ""}
+                  onChange={(e) => setNote({ ...note, content: e.target.value })}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="card-actions justify-end">
+            <button className="btn btn-primary" disabled={saving} onClick={handleSave}>
+              {saving ? "Saving..." : "Save Changes"}
+            </button>
           </div>
 
         </div>
