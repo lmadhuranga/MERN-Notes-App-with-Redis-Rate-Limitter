@@ -1,0 +1,62 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build / output
+dist/
+build/
+lib/
+.nestjs/
+*.tgz
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*.local
+.env.local
+
+# Logs
+logs/
+*.log
+*.log.*
+pids/
+*.pid
+*.seed
+
+# Coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# Test
+jest.config.ts
+.jest/
+.jest-cache/
+.vitest/
+
+# IDE / editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database / generated
+*.sqlite
+*.db
+prisma/.env
+.prisma/
+
+# Misc
+.cache/
+tmp/
+temp/
+.Dockerfile.swp
