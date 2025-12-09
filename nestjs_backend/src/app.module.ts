@@ -1,6 +1,7 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
+import { AuthModule } from './auth/auth.module';
 import { RateLimitMiddleware } from './common/middleware/rate-limit.middleware';
 import { NotesModule } from './notes/notes.module';
 import { NotesController } from './notes/notes.controller';
@@ -11,6 +12,7 @@ import { NotesController } from './notes/notes.controller';
     MongooseModule.forRootAsync({
       useFactory: () => ({ uri: process.env.MONGODB_URI }),
     }),
+    AuthModule,
     NotesModule,
   ],
 })

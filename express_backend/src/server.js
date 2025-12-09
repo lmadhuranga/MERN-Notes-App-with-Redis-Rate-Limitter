@@ -1,9 +1,11 @@
 import express from 'express';
-import noteRouter from './routes/noteRouter.js';
 import cors from 'cors';
 import { connectDB } from './config/db.js';
 import dotenv from 'dotenv';
 import rateLimiter from './middleware/rateLimiter.js';
+import noteRouter from './routes/noteRouter.js';
+import authRouter from './routes/authRouter.js';
+import { authMiddleware } from './middleware/authMiddleware.js';
 
 dotenv.config();
 
@@ -19,8 +21,11 @@ app.use(express.json());
 // Apply rate limiting middleware
 app.use(rateLimiter);
 
-// Routes
-app.use('/api/notes', noteRouter);
+// Auth routes
+app.use('/api/auth', authRouter);
+
+// Protected routes
+app.use('/api/notes', authMiddleware, noteRouter);
 
 // Start the server after connecting to the database
 connectDB().then(() => {
