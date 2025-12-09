@@ -10,6 +10,7 @@ export const NoteDetailsPage = () => {
   const [note, setNote] = useState(null);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [errors, setErrors] = useState({});
 
   const navigate = useNavigate();
   const { id } = useParams();
@@ -37,6 +38,12 @@ export const NoteDetailsPage = () => {
   }, [id]);
 
   const handleSave = async () => {
+    const nextErrors = {};
+    if (!note?.title?.trim()) nextErrors.title = "Title is required";
+    if (!note?.content?.trim()) nextErrors.content = "Content is required";
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) return;
+
     try {
       setSaving(true);
       const response = await api.put(`/notes/${id}`, {
@@ -117,6 +124,7 @@ export const NoteDetailsPage = () => {
                   value={note?.title || ""}
                   onChange={(e) => setNote({ ...note, title: e.target.value })}
                 />
+                {errors.title && <span className="text-error text-sm mt-1">{errors.title}</span>}
               </div>
               <div className="form-control">
                 <label className="label">
@@ -127,6 +135,7 @@ export const NoteDetailsPage = () => {
                   value={note?.content || ""}
                   onChange={(e) => setNote({ ...note, content: e.target.value })}
                 />
+                {errors.content && <span className="text-error text-sm mt-1">{errors.content}</span>}
               </div>
             </div>
           </div>

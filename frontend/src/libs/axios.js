@@ -1,7 +1,8 @@
 import axios from "axios";
+import toast from "react-hot-toast";
 
 const api = axios.create({
-  baseURL: "http://localhost:3000/api"
+  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api"
 });
 
 // Attach JWT if present
@@ -18,6 +19,9 @@ api.interceptors.response.use(
   (error) => {
     if (error?.response?.status === 401) {
       localStorage.removeItem('notes_token');
+      localStorage.removeItem('notes_user');
+      window.dispatchEvent(new Event('notes:logout'));
+      toast.error('Session expired, please log in again.');
       window.location.href = '/login';
     }
     return Promise.reject(error);

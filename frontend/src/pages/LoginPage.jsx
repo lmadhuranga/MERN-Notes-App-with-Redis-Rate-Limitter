@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import toast from 'react-hot-toast';
 import Navbar from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
+import { isEmail } from '../libs/utils';
 
 export const LoginPage = () => {
   const { login } = useAuth();
@@ -11,9 +12,23 @@ export const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  const validate = () => {
+    const nextErrors = {};
+    if (!isEmail(email)) {
+      nextErrors.email = 'Enter a valid email address';
+    }
+    if (!password || password.length < 6) {
+      nextErrors.password = 'Password must be at least 6 characters';
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!validate()) return;
     setLoading(true);
     try {
       await login(email, password);
@@ -43,10 +58,12 @@ export const LoginPage = () => {
               <input
                 type="email"
                 className="input input-bordered"
+                aria-invalid={Boolean(errors.email)}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value.trim())}
                 required
               />
+              {errors.email && <span className="text-error text-sm mt-1">{errors.email}</span>}
             </div>
             <div className="form-control">
               <label className="label">
@@ -55,11 +72,13 @@ export const LoginPage = () => {
               <input
                 type="password"
                 className="input input-bordered"
+                aria-invalid={Boolean(errors.password)}
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => setPassword(e.target.value.trim())}
                 required
                 minLength={6}
               />
+              {errors.password && <span className="text-error text-sm mt-1">{errors.password}</span>}
             </div>
             <div className="card-actions justify-end">
               <button type="submit" className="btn btn-primary" disabled={loading}>

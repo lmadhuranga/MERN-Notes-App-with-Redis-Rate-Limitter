@@ -9,16 +9,22 @@ export const CreatePage = () => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
+  const [errors, setErrors] = useState({});
 
   const navigate = useNavigate();
+
+  const validate = () => {
+    const nextErrors = {};
+    if (!title.trim()) nextErrors.title = "Title is required";
+    if (!content.trim()) nextErrors.content = "Content is required";
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!title.trim() || !content.trim()) {
-      toast.error("All fields are required");
-      return;
-    }
+    if (!validate()) return;
 
     setLoading(true);
     try {
@@ -67,6 +73,7 @@ export const CreatePage = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                 />
+                {errors.title && <span className="text-error text-sm mt-1">{errors.title}</span>}
               </div>
               <div className="form-control mb-4">
                 <label className="label">
@@ -78,6 +85,7 @@ export const CreatePage = () => {
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                 ></textarea>
+                {errors.content && <span className="text-error text-sm mt-1">{errors.content}</span>}
               </div>
               <div className="card-actions justify-end">
                 <button type="submit" className="btn btn-primary" disabled={loading}>
